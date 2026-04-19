@@ -6,27 +6,25 @@
 <title>Luna — Period Tracker</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
-/* ═══ LIGHT THEME ═══ */
 :root {
-  --rose:#e8647a; --rose-light:#f4a0ae; --rose-deep:#c04460;
-  --blush:#fce8ec; --blush-mid:#f5cdd6;
-  --mauve:#8b5a6e; --mauve-light:#c49aad;
-  --bg:#fdf7f4; --card:#ffffff;
-  --dark:#2a1520; --text:#3d1f2c; --text-muted:#8a6070;
-  --border:#f0c5cf; --nav-bg:rgba(253,247,244,0.96);
-  --input-bg:#fce8ec; --toggle-off:#ddbac4;
+  --rose:#e8647a;--rose-light:#f4a0ae;--rose-deep:#c04460;
+  --blush:#fce8ec;--blush-mid:#f5cdd6;
+  --mauve:#8b5a6e;--mauve-light:#c49aad;
+  --bg:#fdf7f4;--card:#ffffff;
+  --dark:#2a1520;--text:#3d1f2c;--text-muted:#8a6070;
+  --border:#f0c5cf;--nav-bg:rgba(253,247,244,0.96);
+  --input-bg:#fce8ec;--toggle-off:#ddbac4;
   --shadow:0 8px 40px rgba(200,80,110,0.10);
   --shadow-lg:0 20px 60px rgba(200,80,110,0.16);
 }
-/* ═══ DARK THEME ═══ */
-body.dark {
-  --rose:#f07b91; --rose-light:#e88fa0; --rose-deep:#d45a72;
-  --blush:#2a1620; --blush-mid:#381e2a;
-  --mauve:#c49aad; --mauve-light:#9a7080;
-  --bg:#160e12; --card:#221018;
-  --dark:#f5dde4; --text:#f0d0da; --text-muted:#9a7080;
-  --border:#3a2030; --nav-bg:rgba(22,14,18,0.97);
-  --input-bg:#2a1620; --toggle-off:#3a2030;
+body.dark{
+  --rose:#f07b91;--rose-light:#e88fa0;--rose-deep:#d45a72;
+  --blush:#2a1620;--blush-mid:#381e2a;
+  --mauve:#c49aad;--mauve-light:#9a7080;
+  --bg:#160e12;--card:#221018;
+  --dark:#f5dde4;--text:#f0d0da;--text-muted:#9a7080;
+  --border:#3a2030;--nav-bg:rgba(22,14,18,0.97);
+  --input-bg:#2a1620;--toggle-off:#3a2030;
   --shadow:0 8px 40px rgba(0,0,0,0.5);
   --shadow-lg:0 20px 60px rgba(0,0,0,0.6);
 }
@@ -36,21 +34,27 @@ body::before{content:'';position:fixed;top:-200px;right:-200px;width:600px;heigh
 body::after{content:'';position:fixed;bottom:-150px;left:-150px;width:500px;height:500px;background:radial-gradient(circle,rgba(139,90,110,.07) 0%,transparent 70%);pointer-events:none;z-index:0;}
 .app{position:relative;z-index:1;max-width:420px;margin:0 auto;padding:0 0 110px;}
 
+/* SVG ICONS */
+.icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
+.icon svg{width:100%;height:100%;}
+
 /* HEADER */
 header{padding:44px 20px 24px;display:flex;align-items:center;justify-content:space-between;}
 .logo{display:flex;align-items:center;gap:10px;}
-.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--rose),var(--rose-deep));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 16px rgba(232,100,122,.4);}
+.logo-icon{width:38px;height:38px;background:linear-gradient(135deg,var(--rose),var(--rose-deep));border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(232,100,122,.4);}
 .logo-name{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:var(--dark);}
 .hbtns{display:flex;gap:8px;}
-.ibtn{width:40px;height:40px;border-radius:50%;background:var(--card);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;}
+.ibtn{width:40px;height:40px;border-radius:50%;background:var(--card);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s;}
 .ibtn:hover{transform:scale(1.08);box-shadow:var(--shadow-lg);}
+.ibtn .icon{width:22px;height:22px;}
 
 /* CYCLE CARD */
-.cycle-card{margin:0 16px 18px;background:linear-gradient(145deg,var(--rose-deep) 0%,var(--rose) 55%,var(--rose-light) 100%);border-radius:28px;padding:28px 22px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow-lg);animation:fadeUp .5s ease both;}
+.cycle-card{margin:0 16px 18px;background:linear-gradient(145deg,var(--rose-deep) 0%,var(--rose) 55%,var(--rose-light) 100%);border-radius:28px;padding:28px 22px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow-lg);}
 .cycle-card::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:rgba(255,255,255,.08);border-radius:50%;}
 .cycle-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;}
 .cycle-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:3px;}
-.cycle-phase{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;line-height:1.1;}
+.cycle-phase{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;line-height:1.1;display:flex;align-items:center;gap:10px;}
+.phase-icon{width:28px;height:28px;flex-shrink:0;}
 .cycle-badge{background:rgba(255,255,255,.2);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:500;white-space:nowrap;}
 .cycle-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
 .stat{text-align:center;}
@@ -58,16 +62,16 @@ header{padding:44px 20px 24px;display:flex;align-items:center;justify-content:sp
 .stat-lbl{font-size:10px;opacity:.75;margin-top:3px;letter-spacing:.05em;}
 
 /* QUICK ACTIONS */
-.quick-actions{margin:0 16px 18px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;animation:fadeUp .5s .07s ease both;}
-.qa-btn{background:var(--card);border-radius:16px;padding:13px 6px;display:flex;flex-direction:column;align-items:center;gap:5px;border:none;cursor:pointer;box-shadow:var(--shadow);transition:all .2s;}
+.quick-actions{margin:0 16px 18px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.qa-btn{background:var(--card);border-radius:16px;padding:13px 6px;display:flex;flex-direction:column;align-items:center;gap:6px;border:none;cursor:pointer;box-shadow:var(--shadow);transition:all .2s;}
 .qa-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);}
-.qa-icon{font-size:22px;}
-.qa-lbl{font-size:10px;font-weight:500;color:var(--text-muted);text-align:center;line-height:1.3;font-family:'DM Sans',sans-serif;}
+.qa-btn .icon{width:26px;height:26px;}
+.qa-lbl{font-size:10px;font-weight:500;color:var(--text-muted);text-align:center;line-height:1.3;}
 
 /* CARDS */
-.card{margin:0 16px 18px;background:var(--card);border-radius:22px;padding:22px;box-shadow:var(--shadow);animation:fadeUp .5s ease both;}
-.sec-head{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:400;color:var(--dark);margin-bottom:16px;}
-.sec-sub{font-size:12px;color:var(--text-muted);margin-bottom:16px;}
+.card{margin:0 16px 18px;background:var(--card);border-radius:22px;padding:22px;box-shadow:var(--shadow);}
+.sec-head{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:400;color:var(--dark);margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+.sec-head .icon{width:20px;height:20px;}
 
 /* RING */
 .ring-wrap{display:flex;align-items:center;gap:20px;}
@@ -79,15 +83,18 @@ header{padding:44px 20px 24px;display:flex;align-items:center;justify-content:sp
 .ring-day{font-size:26px;font-weight:700;color:var(--rose-deep);line-height:1;}
 .ring-of{font-size:10px;color:var(--text-muted);}
 .ring-info{flex:1;}
-.rrow{font-size:12px;color:var(--text-muted);margin-bottom:5px;}
+.rrow{font-size:12px;color:var(--text-muted);margin-bottom:5px;display:flex;align-items:center;gap:5px;}
+.rrow .icon{width:13px;height:13px;flex-shrink:0;}
 .rrow span{font-weight:600;color:var(--text);}
-.log-btn{margin-top:10px;display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,var(--rose),var(--rose-deep));color:#fff;border:none;border-radius:13px;padding:9px 15px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;box-shadow:0 4px 16px rgba(232,100,122,.35);transition:all .2s;}
-.log-btn:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(232,100,122,.45);}
+.log-btn{margin-top:10px;display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,var(--rose),var(--rose-deep));color:#fff;border:none;border-radius:13px;padding:10px 16px;font-size:13px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;box-shadow:0 4px 16px rgba(232,100,122,.35);transition:all .2s;}
+.log-btn:hover{transform:translateY(-1px);}
+.log-btn .icon{width:15px;height:15px;}
 
 /* WATER */
 .water-row{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
 .water-gl-wrap{display:flex;gap:5px;flex-wrap:wrap;}
-.glass{width:32px;height:32px;border-radius:9px;border:2px solid var(--border);background:var(--input-bg);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .2s;}
+.glass{width:34px;height:34px;border-radius:9px;border:2px solid var(--border);background:var(--input-bg);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.glass .icon{width:18px;height:18px;}
 .glass.filled{background:linear-gradient(180deg,#7ec8e3,#4aabcc);border-color:#4aabcc;}
 .glass:hover{transform:scale(1.12);}
 .wbar-wrap{background:var(--border);border-radius:6px;height:6px;overflow:hidden;margin-top:10px;}
@@ -95,18 +102,20 @@ header{padding:44px 20px 24px;display:flex;align-items:center;justify-content:sp
 
 /* FLOW */
 .flow-row{display:flex;gap:6px;}
-.flow-btn{flex:1;padding:11px 4px;border-radius:14px;border:2px solid var(--border);background:var(--input-bg);cursor:pointer;text-align:center;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.flow-btn{flex:1;padding:12px 4px;border-radius:14px;border:2px solid var(--border);background:var(--input-bg);cursor:pointer;text-align:center;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:4px;}
 .flow-btn:hover{border-color:var(--rose-light);}
 .flow-btn.active{background:var(--rose);border-color:var(--rose);}
-.flow-btn.active .fe,.flow-btn.active .fn{color:#fff;}
-.fe{font-size:18px;display:block;}
-.fn{font-size:10px;color:var(--text-muted);display:block;margin-top:2px;}
+.flow-btn.active .fn,.flow-btn.active .icon svg path,.flow-btn.active .icon svg circle,.flow-btn.active .icon svg rect{color:#fff;}
+.flow-btn.active .fn{color:#fff;}
+.flow-btn .icon{width:20px;height:20px;}
+.fn{font-size:10px;color:var(--text-muted);}
+.flow-btn.active .fn{color:#fff;}
 
 /* CALENDAR */
 .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
 .cal-month-lbl{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:400;color:var(--dark);}
 .cal-nav{display:flex;gap:6px;}
-.cal-nav button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--border);background:none;cursor:pointer;font-size:14px;color:var(--mauve);display:flex;align-items:center;justify-content:center;transition:all .2s;}
+.cal-nav button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--border);background:none;cursor:pointer;color:var(--mauve);display:flex;align-items:center;justify-content:center;transition:all .2s;font-size:16px;font-family:'DM Sans',sans-serif;}
 .cal-nav button:hover{background:var(--blush);border-color:var(--rose-light);}
 .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;}
 .cal-dow{text-align:center;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);padding:3px 0 8px;font-weight:500;}
@@ -126,11 +135,11 @@ header{padding:44px 20px 24px;display:flex;align-items:center;justify-content:sp
 
 /* SYMPTOMS */
 .sym-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:16px;}
-.sym-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:11px 5px;border-radius:13px;cursor:pointer;border:2px solid var(--border);background:var(--input-bg);transition:all .18s;gap:4px;}
+.sym-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 5px;border-radius:13px;cursor:pointer;border:2px solid var(--border);background:var(--input-bg);transition:all .18s;gap:5px;}
 .sym-chip:hover{border-color:var(--rose-light);transform:translateY(-1px);}
 .sym-chip.active{background:var(--rose);border-color:var(--rose);}
-.sym-chip.active .ci,.sym-chip.active .cl{color:#fff;}
-.ci{font-size:19px;}
+.sym-chip .icon{width:22px;height:22px;}
+.sym-chip.active .cl{color:#fff;}
 .cl{font-size:10px;font-weight:500;color:var(--text-muted);text-align:center;line-height:1.2;}
 
 /* PAIN */
@@ -142,17 +151,19 @@ header{padding:44px 20px 24px;display:flex;align-items:center;justify-content:sp
 
 /* MOOD */
 .mood-row{display:flex;gap:7px;margin-bottom:16px;}
-.mood-btn{flex:1;padding:9px 3px;border-radius:12px;border:2px solid var(--border);background:var(--input-bg);cursor:pointer;text-align:center;transition:all .18s;font-family:'DM Sans',sans-serif;}
+.mood-btn{flex:1;padding:10px 3px;border-radius:12px;border:2px solid var(--border);background:var(--input-bg);cursor:pointer;text-align:center;transition:all .18s;display:flex;flex-direction:column;align-items:center;gap:4px;}
 .mood-btn:hover{border-color:var(--rose-light);}
 .mood-btn.active{background:var(--mauve);border-color:var(--mauve);}
-.mood-btn.active .me,.mood-btn.active .mn{color:#fff;}
-.me{font-size:18px;display:block;}
-.mn{font-size:9px;color:var(--text-muted);display:block;margin-top:2px;}
+.mood-btn.active .mn{color:#fff;}
+.mood-btn .icon{width:22px;height:22px;}
+.mn{font-size:9px;color:var(--text-muted);display:block;}
+.mood-btn.active .mn{color:#fff;}
 
 /* VITALS */
 .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
 .vcard{background:var(--input-bg);border-radius:14px;padding:13px;}
-.vlbl{font-size:11px;color:var(--text-muted);margin-bottom:7px;font-weight:500;}
+.vlbl{font-size:11px;color:var(--text-muted);margin-bottom:8px;font-weight:500;display:flex;align-items:center;gap:5px;}
+.vlbl .icon{width:14px;height:14px;}
 .vinp-row{display:flex;align-items:center;gap:5px;}
 .vnum{font-size:21px;font-weight:700;color:var(--rose-deep);width:55px;text-align:center;border:none;background:transparent;outline:none;font-family:'DM Sans',sans-serif;}
 .vunit{font-size:11px;color:var(--text-muted);}
@@ -164,8 +175,10 @@ header{padding:44px 20px 24px;display:flex;align-items:center;justify-content:sp
 .med-list{list-style:none;margin-bottom:13px;}
 .med-item{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--border);}
 .med-item:last-child{border-bottom:none;}
-.med-check{width:22px;height:22px;border-radius:50%;border:2px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;transition:all .2s;flex-shrink:0;background:var(--input-bg);}
-.med-check.done{background:var(--rose);border-color:var(--rose);color:#fff;}
+.med-check{width:24px;height:24px;border-radius:50%;border:2px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0;background:var(--input-bg);}
+.med-check .icon{width:12px;height:12px;display:none;}
+.med-check.done{background:var(--rose);border-color:var(--rose);}
+.med-check.done .icon{display:flex;}
 .med-name{font-size:13px;font-weight:500;color:var(--text);}
 .med-time{font-size:11px;color:var(--text-muted);}
 .med-add{display:flex;gap:7px;}
@@ -179,14 +192,16 @@ header{padding:44px 20px 24px;display:flex;align-items:center;justify-content:sp
 .nfield{width:100%;min-height:68px;border-radius:13px;border:1.5px solid var(--border);background:var(--input-bg);padding:11px 13px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);resize:none;outline:none;transition:border-color .2s;margin-bottom:13px;}
 .nfield:focus{border-color:var(--rose-light);background:var(--card);}
 .nfield::placeholder{color:var(--text-muted);}
-.save-btn{width:100%;padding:14px;border-radius:15px;background:linear-gradient(135deg,var(--rose),var(--rose-deep));color:#fff;border:none;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;cursor:pointer;box-shadow:0 6px 20px rgba(232,100,122,.35);transition:all .2s;}
-.save-btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(232,100,122,.45);}
+.save-btn{width:100%;padding:14px;border-radius:15px;background:linear-gradient(135deg,var(--rose),var(--rose-deep));color:#fff;border:none;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;cursor:pointer;box-shadow:0 6px 20px rgba(232,100,122,.35);transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px;}
+.save-btn .icon{width:18px;height:18px;}
+.save-btn:hover{transform:translateY(-2px);}
 .save-btn:active{transform:translateY(0);}
 
 /* INSIGHTS */
 .insight-card{background:var(--card);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-bottom:9px;display:flex;align-items:center;gap:13px;transition:transform .2s;}
 .insight-card:hover{transform:translateY(-2px);}
-.ins-icon{width:44px;height:44px;border-radius:13px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:21px;}
+.ins-icon{width:46px;height:46px;border-radius:13px;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.ins-icon .icon{width:24px;height:24px;}
 .ins-icon.rose{background:var(--blush);}
 .ins-icon.mauve{background:rgba(139,90,110,.10);}
 .ins-icon.blue{background:rgba(80,140,200,.10);}
@@ -206,7 +221,8 @@ header{padding:44px 20px 24px;display:flex;align-items:center;justify-content:sp
 
 /* PROFILE */
 .p-avatar-row{display:flex;align-items:center;gap:13px;margin-bottom:20px;padding:13px;background:var(--blush);border-radius:15px;}
-.pavatar{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--rose-deep));display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+.pavatar{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--rose-deep));display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.pavatar .icon{width:28px;height:28px;}
 .pname{font-size:16px;font-weight:600;color:var(--dark);}
 .psince{font-size:12px;color:var(--text-muted);margin-top:2px;}
 .pstats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-bottom:18px;}
@@ -214,14 +230,16 @@ header{padding:44px 20px 24px;display:flex;align-items:center;justify-content:sp
 .psv{font-size:26px;font-weight:700;color:var(--rose-deep);line-height:1;}
 .psl{font-size:10px;color:var(--text-muted);margin-top:4px;}
 .mbar-row{display:flex;align-items:center;gap:8px;margin-bottom:6px;}
-.mbar-lbl{font-size:11px;color:var(--text-muted);width:72px;flex-shrink:0;}
+.mbar-lbl{font-size:11px;color:var(--text-muted);width:76px;flex-shrink:0;display:flex;align-items:center;gap:4px;}
+.mbar-lbl .icon{width:13px;height:13px;}
 .mbar-track{flex:1;background:var(--border);border-radius:4px;height:7px;overflow:hidden;}
 .mbar-fill{height:100%;border-radius:4px;transition:width .6s;}
 .mbar-pct{font-size:11px;color:var(--text-muted);width:28px;text-align:right;flex-shrink:0;}
 .chip-list{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;}
-.mini-chip{background:var(--blush);color:var(--mauve);border-radius:20px;padding:3px 10px;font-size:11px;font-weight:500;}
+.mini-chip{background:var(--blush);color:var(--mauve);border-radius:20px;padding:3px 10px;font-size:11px;font-weight:500;display:flex;align-items:center;gap:4px;}
+.mini-chip .icon{width:11px;height:11px;}
 
-/* SETTINGS MODAL */
+/* MODALS */
 .modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(42,21,32,.65);backdrop-filter:blur(8px);display:none;align-items:flex-end;}
 .modal-overlay.open{display:flex;animation:fadeIn .2s;}
 .modal-sheet{width:100%;max-width:420px;margin:0 auto;background:var(--card);border-radius:28px 28px 0 0;padding:26px 22px 52px;animation:slideUp .3s ease;max-height:90vh;overflow-y:auto;}
@@ -237,12 +255,13 @@ header{padding:44px 20px 24px;display:flex;align-items:center;justify-content:sp
 .toggle.on::after{transform:translateX(20px);}
 .num-inp{width:60px;text-align:center;padding:5px;border:1.5px solid var(--border);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;color:var(--rose-deep);background:var(--input-bg);outline:none;}
 
-/* DAY DETAIL MODAL */
+/* DAY DETAIL */
 .dmodal{position:fixed;inset:0;z-index:200;background:rgba(42,21,32,.65);backdrop-filter:blur(8px);display:none;align-items:flex-end;}
 .dmodal.open{display:flex;animation:fadeIn .2s;}
 .dsheet{width:100%;max-width:420px;margin:0 auto;background:var(--card);border-radius:28px 28px 0 0;padding:26px 22px 52px;animation:slideUp .3s ease;max-height:80vh;overflow-y:auto;}
 .ddate{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--dark);margin-bottom:3px;}
-.dphase{font-size:12px;color:var(--rose);font-weight:500;margin-bottom:16px;}
+.dphase{font-size:12px;color:var(--rose);font-weight:500;margin-bottom:16px;display:flex;align-items:center;gap:6px;}
+.dphase .icon{width:14px;height:14px;}
 .drow{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px;}
 .drow:last-child{border-bottom:none;}
 .dkey{color:var(--text-muted);}
@@ -250,17 +269,16 @@ header{padding:44px 20px 24px;display:flex;align-items:center;justify-content:sp
 
 /* NAV */
 nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;background:var(--nav-bg);backdrop-filter:blur(20px);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 0 18px;z-index:100;transition:background .3s;}
-.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:5px;border:none;background:none;font-family:'DM Sans',sans-serif;transition:all .2s;}
-.nicon{font-size:20px;transition:transform .2s;}
-.nlbl{font-size:9px;color:var(--text-muted);font-weight:400;}
-.nav-item.active .nicon{transform:scale(1.15);}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:5px;border:none;background:none;transition:all .2s;}
+.nav-item .icon{width:22px;height:22px;}
+.nlbl{font-size:9px;color:var(--text-muted);font-weight:400;font-family:'DM Sans',sans-serif;}
 .nav-item.active .nlbl{color:var(--rose);font-weight:700;}
+.nav-item.active .icon{transform:scale(1.12);}
 
 /* TOAST */
 .toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--dark);color:var(--bg);padding:10px 22px;border-radius:20px;font-size:13px;font-weight:500;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;z-index:300;}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 
-/* TAB PAGE HEADER */
 .tab-header{padding:8px 16px 14px;}
 .tab-title{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--dark);padding-top:6px;}
 .tab-sub{font-size:13px;color:var(--text-muted);margin-top:2px;}
@@ -275,24 +293,136 @@ nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-w
 </head>
 <body>
 
+<!-- ============================================================
+  SVG ICON LIBRARY — all icons as reusable <symbol> elements
+  No emoji used anywhere in the UI
+============================================================ -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <!-- moon -->
+  <symbol id="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+  <!-- sun -->
+  <symbol id="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></symbol>
+  <!-- settings gear -->
+  <symbol id="ic-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <!-- flower/rose for logo -->
+  <symbol id="ic-flower" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><path d="M12 2C12 2 8 6 8 12s4 10 4 10 4-4 4-10S12 2 12 2z"/></symbol>
+  <!-- pen/edit -->
+  <symbol id="ic-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></symbol>
+  <!-- drop/blood -->
+  <symbol id="ic-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></symbol>
+  <!-- calendar -->
+  <symbol id="ic-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+  <!-- lightbulb -->
+  <symbol id="ic-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="9" y1="18" x2="15" y2="18"/><line x1="10" y1="22" x2="14" y2="22"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></symbol>
+  <!-- home -->
+  <symbol id="ic-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></symbol>
+  <!-- user -->
+  <symbol id="ic-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <!-- water glass -->
+  <symbol id="ic-glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8l1 7H7L8 2z"/><path d="M7 9l1 11h8l1-11"/></symbol>
+  <!-- water filled -->
+  <symbol id="ic-glass-fill" viewBox="0 0 24 24" fill="none" stroke="#4aabcc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8l1 7H7L8 2z"/><path d="M7 9l1 11h8l1-11"/><path d="M9 15 Q12 13 15 15" stroke="#4aabcc" stroke-width="1.5" fill="none"/></symbol>
+  <!-- waves -->
+  <symbol id="ic-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12c1.5-2 3-2 4.5 0s3 2 4.5 0 3-2 4.5 0 3 2 4.5 0"/><path d="M2 17c1.5-2 3-2 4.5 0s3 2 4.5 0 3-2 4.5 0 3 2 4.5 0"/></symbol>
+  <!-- brain -->
+  <symbol id="ic-brain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96-.46 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-1.14Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96-.46 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-1.14Z"/></symbol>
+  <!-- sleep/moon Z -->
+  <symbol id="ic-sleep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 17H7l10-10H7"/><line x1="5" y1="5" x2="19" y2="5" stroke-opacity=".3"/><line x1="5" y1="19" x2="19" y2="19" stroke-opacity=".3"/></symbol>
+  <!-- thermometer -->
+  <symbol id="ic-thermo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></symbol>
+  <!-- weight scale -->
+  <symbol id="ic-weight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l3 18H3L6 3z"/><path d="M9 9a3 3 0 0 0 6 0"/></symbol>
+  <!-- heart -->
+  <symbol id="ic-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></symbol>
+  <!-- pill -->
+  <symbol id="ic-pill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 20.5 3.5 13.5a5 5 0 0 1 7.07-7.07l7 7a5 5 0 0 1-7.07 7.07z"/><line x1="8.5" y1="8.5" x2="15.5" y2="15.5"/></symbol>
+  <!-- check -->
+  <symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+  <!-- save/floppy -->
+  <symbol id="ic-save" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></symbol>
+  <!-- leaf/plant -->
+  <symbol id="ic-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8C8 10 5.9 16.17 3.82 19.5c1.42-2.17 3.5-2.5 6.18-2.5 4.5 0 8-2 9-6C19 11 19 8 17 8z"/><path d="M3.82 19.5C3.82 19.5 6 14 12 14"/></symbol>
+  <!-- circle dot / ovulation -->
+  <symbol id="ic-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor"/></symbol>
+  <!-- star/sparkle -->
+  <symbol id="ic-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+  <!-- fire -->
+  <symbol id="ic-fire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <!-- night city / insomnia -->
+  <symbol id="ic-night" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18M3 21h18M5 17V9l4-4 4 4V17M13 21v-4h4v4"/><path d="M9 9h.01"/></symbol>
+  <!-- cookie / cravings -->
+  <symbol id="ic-cookie" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><path d="M8.5 8.5v.01"/><path d="M16 15.5v.01"/><path d="M12 12v.01"/></symbol>
+  <!-- dizzy -->
+  <symbol id="ic-dizzy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 9 6 6m0-6-6 6"/></symbol>
+  <!-- balloon / bloating -->
+  <symbol id="ic-balloon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+  <!-- back pain / lightning -->
+  <symbol id="ic-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+  <!-- nausea / swirl -->
+  <symbol id="ic-swirl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/><path d="M6 12a6 6 0 1 0 12 0"/><path d="M3 12a9 9 0 1 0 18 0"/></symbol>
+  <!-- acne / face -->
+  <symbol id="ic-face" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></symbol>
+  <!-- chest / tender -->
+  <symbol id="ic-chest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402C1 3.518 3.268 2 5.5 2c1.697 0 3.584.925 4.5 2.438C10.916 2.925 12.803 2 14.5 2 16.732 2 19 3.518 19 7.19c0 4.106-5.37 8.863-7 10.402z" stroke-width="1.8"/></symbol>
+  <!-- happy face -->
+  <symbol id="ic-happy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 13s1.5 3 4 3 4-3 4-3"/><line x1="9" y1="9" x2="9.01" y2="9" stroke-width="3"/><line x1="15" y1="9" x2="15.01" y2="9" stroke-width="3"/></symbol>
+  <!-- calm face -->
+  <symbol id="ic-calm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="8" y1="14" x2="16" y2="14"/><line x1="9" y1="9" x2="9.01" y2="9" stroke-width="3"/><line x1="15" y1="9" x2="15.01" y2="9" stroke-width="3"/></symbol>
+  <!-- sad face -->
+  <symbol id="ic-sad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><line x1="9" y1="9" x2="9.01" y2="9" stroke-width="3"/><line x1="15" y1="9" x2="15.01" y2="9" stroke-width="3"/></symbol>
+  <!-- anxious face -->
+  <symbol id="ic-anxious" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 15s1.5-1 4-1 4 1 4 1"/><path d="M9 9c.5-.5 1-.8 1.5-.5"/><path d="M15 9c-.5-.5-1-.8-1.5-.5"/></symbol>
+  <!-- angry/irritable face -->
+  <symbol id="ic-angry" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><path d="M7.5 8 9 9.5"/><path d="M16.5 8 15 9.5"/></symbol>
+  <!-- chart bar -->
+  <symbol id="ic-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></symbol>
+  <!-- nutrition/salad -->
+  <symbol id="ic-salad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21h10"/><path d="M12 21a9 9 0 0 0 9-9H3a9 9 0 0 0 9 9z"/><path d="M11.38 12a2.4 2.4 0 0 1-.4-4.77 2.4 2.4 0 0 1 3.2-3.19 2.4 2.4 0 0 1 3.47-.63 2.4 2.4 0 0 1 3.37 3.37 2.4 2.4 0 0 1-1.1 3.7 2.4 2.4 0 0 1-.41 3.52M13 12a1 1 0 1 0 2 0 1 1 0 0 0-2 0"/></symbol>
+  <!-- yoga/stretch -->
+  <symbol id="ic-yoga" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M12 7v6l-3 5"/><path d="M12 13l3 5"/><path d="M6 12H3"/><path d="M21 12h-3"/></symbol>
+  <!-- run/exercise -->
+  <symbol id="ic-run" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4" r="2"/><path d="M7 21l2-6 3 3 3-9 2 4h3"/><path d="M5 12.5 9 10l2 4"/></symbol>
+  <!-- spa/restore -->
+  <symbol id="ic-spa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c-4-4-8-7.5-8-12a8 8 0 0 1 16 0c0 4.5-4 8-8 12z"/><path d="M12 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></symbol>
+  <!-- heat/warm -->
+  <symbol id="ic-heat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18M3 11h18M3 5h18"/></symbol>
+  <!-- trending up -->
+  <symbol id="ic-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></symbol>
+  <!-- info -->
+  <symbol id="ic-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></symbol>
+</svg>
+
 <div class="app" id="app">
+  <!-- HEADER -->
   <header>
     <div class="logo">
-      <div class="logo-icon">🌙</div>
+      <div class="logo-icon">
+        <span class="icon" style="width:22px;height:22px;color:white"><svg><use href="#ic-flower"/></svg></span>
+      </div>
       <span class="logo-name">Luna</span>
     </div>
     <div class="hbtns">
-      <button class="ibtn" id="darkBtn" onclick="toggleDark()" title="Toggle dark mode">🌙</button>
-      <button class="ibtn" onclick="openSettings()">⚙️</button>
+      <button class="ibtn" id="darkBtn" onclick="toggleDark()" title="Toggle dark mode">
+        <span class="icon" style="color:var(--mauve)"><svg><use href="#ic-moon" id="darkBtnIcon"/></svg></span>
+      </button>
+      <button class="ibtn" onclick="openSettings()">
+        <span class="icon" style="color:var(--mauve)"><svg><use href="#ic-settings"/></svg></span>
+      </button>
     </div>
   </header>
 
-  <!-- ══════ HOME TAB ══════ -->
+  <!-- ══ HOME TAB ══ -->
   <div id="tab-home">
-    <!-- Cycle card -->
+    <!-- Cycle Card -->
     <div class="cycle-card">
       <div class="cycle-top">
-        <div><div class="cycle-label">Current Phase</div><div class="cycle-phase" id="phaseText">🌱 Follicular</div></div>
+        <div>
+          <div class="cycle-label">Current Phase</div>
+          <div class="cycle-phase">
+            <span class="phase-icon icon" id="phaseIcon"><svg><use href="#ic-leaf"/></svg></span>
+            <span id="phaseText">Follicular</span>
+          </div>
+        </div>
         <div class="cycle-badge" id="cycleBadge">Day 8 of 28</div>
       </div>
       <div class="cycle-stats">
@@ -302,17 +432,32 @@ nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-w
       </div>
     </div>
 
-    <!-- Quick actions -->
+    <!-- Quick Actions -->
     <div class="quick-actions">
-      <button class="qa-btn" onclick="goTab('log')"><span class="qa-icon">✏️</span><span class="qa-lbl">Log Today</span></button>
-      <button class="qa-btn" onclick="markPeriodStart()"><span class="qa-icon">🩸</span><span class="qa-lbl">Period Started</span></button>
-      <button class="qa-btn" onclick="goTab('calendar')"><span class="qa-icon">📅</span><span class="qa-lbl">Calendar</span></button>
-      <button class="qa-btn" onclick="goTab('insights')"><span class="qa-icon">💡</span><span class="qa-lbl">Insights</span></button>
+      <button class="qa-btn" onclick="goTab('log')">
+        <span class="icon" style="color:var(--rose)"><svg><use href="#ic-edit"/></svg></span>
+        <span class="qa-lbl">Log Today</span>
+      </button>
+      <button class="qa-btn" onclick="markPeriodStart()">
+        <span class="icon" style="color:var(--rose-deep)"><svg><use href="#ic-drop"/></svg></span>
+        <span class="qa-lbl">Period Started</span>
+      </button>
+      <button class="qa-btn" onclick="goTab('calendar')">
+        <span class="icon" style="color:var(--mauve)"><svg><use href="#ic-calendar"/></svg></span>
+        <span class="qa-lbl">Calendar</span>
+      </button>
+      <button class="qa-btn" onclick="goTab('insights')">
+        <span class="icon" style="color:#e6a817"><svg><use href="#ic-bulb"/></svg></span>
+        <span class="qa-lbl">Insights</span>
+      </button>
     </div>
 
-    <!-- Ring -->
+    <!-- Ring Progress -->
     <div class="card">
-      <div class="sec-head">Cycle Progress</div>
+      <div class="sec-head">
+        <span class="icon" style="color:var(--rose)"><svg><use href="#ic-circle"/></svg></span>
+        Cycle Progress
+      </div>
       <div class="ring-wrap">
         <div class="ring-svg-wrap">
           <svg class="ring-svg" viewBox="0 0 110 110">
@@ -328,17 +473,19 @@ nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-w
           <div class="ring-center"><div class="ring-day" id="ringDay">8</div><div class="ring-of" id="ringOf">of 28</div></div>
         </div>
         <div class="ring-info">
-          <div class="rrow">Next period: <span id="nextDate">Apr 29</span></div>
-          <div class="rrow">Ovulation: <span id="ovDate">Apr 18</span></div>
-          <div class="rrow">Fertile: <span id="fertDates">Apr 17–22</span></div>
-          <button class="log-btn" onclick="goTab('log')">✨ Log Today</button>
+          <div class="rrow"><span class="icon" style="color:var(--rose)"><svg><use href="#ic-drop"/></svg></span> Next period: <span id="nextDate">Apr 29</span></div>
+          <div class="rrow"><span class="icon" style="color:var(--mauve)"><svg><use href="#ic-circle"/></svg></span> Ovulation: <span id="ovDate">Apr 18</span></div>
+          <div class="rrow"><span class="icon" style="color:#4aabcc"><svg><use href="#ic-leaf"/></svg></span> Fertile: <span id="fertDates">Apr 17–22</span></div>
+          <button class="log-btn" onclick="goTab('log')">
+            <span class="icon"><svg><use href="#ic-edit"/></svg></span> Log Today
+          </button>
         </div>
       </div>
     </div>
 
-    <!-- Water -->
+    <!-- Water Tracker -->
     <div class="card">
-      <div class="sec-head">💧 Water Intake</div>
+      <div class="sec-head"><span class="icon" style="color:#4aabcc"><svg><use href="#ic-glass"/></svg></span> Water Intake</div>
       <div class="water-row">
         <div style="font-size:12px;color:var(--text-muted)">Goal: <span id="wCount" style="font-weight:700;color:var(--rose-deep)">0</span> / <span id="wGoalLbl">8</span> glasses</div>
         <button class="abtn" style="padding:5px 11px;font-size:11px" onclick="resetWater()">Reset</button>
@@ -347,20 +494,30 @@ nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-w
       <div class="wbar-wrap"><div class="wbar" id="wBar" style="width:0%"></div></div>
     </div>
 
-    <!-- Flow -->
+    <!-- Flow Intensity -->
     <div class="card">
-      <div class="sec-head">🩸 Flow Intensity</div>
+      <div class="sec-head"><span class="icon" style="color:var(--rose-deep)"><svg><use href="#ic-drop"/></svg></span> Flow Intensity</div>
       <div class="flow-row">
-        <div class="flow-btn" onclick="setFlow(this,'None')"><span class="fe">⬜</span><span class="fn">None</span></div>
-        <div class="flow-btn" onclick="setFlow(this,'Spotting')"><span class="fe">🔴</span><span class="fn">Spotting</span></div>
-        <div class="flow-btn" onclick="setFlow(this,'Light')"><span class="fe">🩸</span><span class="fn">Light</span></div>
-        <div class="flow-btn" onclick="setFlow(this,'Medium')"><span class="fe">💧</span><span class="fn">Medium</span></div>
-        <div class="flow-btn" onclick="setFlow(this,'Heavy')"><span class="fe">🌊</span><span class="fn">Heavy</span></div>
+        <div class="flow-btn" onclick="setFlow(this,'None')">
+          <span class="icon" style="color:var(--border)"><svg><use href="#ic-circle"/></svg></span><span class="fn">None</span>
+        </div>
+        <div class="flow-btn" onclick="setFlow(this,'Spotting')">
+          <span class="icon" style="color:#e88fa0"><svg><use href="#ic-drop"/></svg></span><span class="fn">Spotting</span>
+        </div>
+        <div class="flow-btn" onclick="setFlow(this,'Light')">
+          <span class="icon" style="color:var(--rose)"><svg><use href="#ic-drop"/></svg></span><span class="fn">Light</span>
+        </div>
+        <div class="flow-btn" onclick="setFlow(this,'Medium')">
+          <span class="icon" style="color:var(--rose-deep)"><svg><use href="#ic-wave"/></svg></span><span class="fn">Medium</span>
+        </div>
+        <div class="flow-btn" onclick="setFlow(this,'Heavy')">
+          <span class="icon" style="color:#8b1a2e"><svg><use href="#ic-wave"/></svg></span><span class="fn">Heavy</span>
+        </div>
       </div>
     </div>
   </div><!-- /home -->
 
-  <!-- ══════ LOG TAB ══════ -->
+  <!-- ══ LOG TAB ══ -->
   <div id="tab-log" style="display:none">
     <div class="tab-header">
       <div class="tab-title">Daily Log</div>
@@ -369,20 +526,20 @@ nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-w
 
     <!-- Symptoms -->
     <div class="card">
-      <div class="sec-head">Symptoms</div>
+      <div class="sec-head"><span class="icon" style="color:var(--rose)"><svg><use href="#ic-heart"/></svg></span> Symptoms</div>
       <div class="sym-grid">
-        <div class="sym-chip" onclick="togSym(this,'Cramps')"><div class="ci">🌊</div><div class="cl">Cramps</div></div>
-        <div class="sym-chip" onclick="togSym(this,'Bloating')"><div class="ci">🎈</div><div class="cl">Bloating</div></div>
-        <div class="sym-chip" onclick="togSym(this,'Headache')"><div class="ci">🧠</div><div class="cl">Headache</div></div>
-        <div class="sym-chip" onclick="togSym(this,'Fatigue')"><div class="ci">😴</div><div class="cl">Fatigue</div></div>
-        <div class="sym-chip" onclick="togSym(this,'Acne')"><div class="ci">✨</div><div class="cl">Acne</div></div>
-        <div class="sym-chip" onclick="togSym(this,'Tender Chest')"><div class="ci">💗</div><div class="cl">Tender Chest</div></div>
-        <div class="sym-chip" onclick="togSym(this,'Back Pain')"><div class="ci">⚡</div><div class="cl">Back Pain</div></div>
-        <div class="sym-chip" onclick="togSym(this,'Nausea')"><div class="ci">🌀</div><div class="cl">Nausea</div></div>
-        <div class="sym-chip" onclick="togSym(this,'Hot Flashes')"><div class="ci">🔥</div><div class="cl">Hot Flashes</div></div>
-        <div class="sym-chip" onclick="togSym(this,'Insomnia')"><div class="ci">🌃</div><div class="cl">Insomnia</div></div>
-        <div class="sym-chip" onclick="togSym(this,'Cravings')"><div class="ci">🍫</div><div class="cl">Cravings</div></div>
-        <div class="sym-chip" onclick="togSym(this,'Dizziness')"><div class="ci">💫</div><div class="cl">Dizziness</div></div>
+        <div class="sym-chip" onclick="togSym(this,'Cramps')"><span class="icon" style="color:var(--rose-deep)"><svg><use href="#ic-wave"/></svg></span><div class="cl">Cramps</div></div>
+        <div class="sym-chip" onclick="togSym(this,'Bloating')"><span class="icon" style="color:var(--mauve)"><svg><use href="#ic-balloon"/></svg></span><div class="cl">Bloating</div></div>
+        <div class="sym-chip" onclick="togSym(this,'Headache')"><span class="icon" style="color:#6a5acd"><svg><use href="#ic-brain"/></svg></span><div class="cl">Headache</div></div>
+        <div class="sym-chip" onclick="togSym(this,'Fatigue')"><span class="icon" style="color:#708090"><svg><use href="#ic-sleep"/></svg></span><div class="cl">Fatigue</div></div>
+        <div class="sym-chip" onclick="togSym(this,'Acne')"><span class="icon" style="color:#d4a574"><svg><use href="#ic-face"/></svg></span><div class="cl">Acne</div></div>
+        <div class="sym-chip" onclick="togSym(this,'Tender Chest')"><span class="icon" style="color:var(--rose)"><svg><use href="#ic-chest"/></svg></span><div class="cl">Tender Chest</div></div>
+        <div class="sym-chip" onclick="togSym(this,'Back Pain')"><span class="icon" style="color:#e6a817"><svg><use href="#ic-zap"/></svg></span><div class="cl">Back Pain</div></div>
+        <div class="sym-chip" onclick="togSym(this,'Nausea')"><span class="icon" style="color:#2e8b57"><svg><use href="#ic-swirl"/></svg></span><div class="cl">Nausea</div></div>
+        <div class="sym-chip" onclick="togSym(this,'Hot Flashes')"><span class="icon" style="color:#ff6347"><svg><use href="#ic-fire"/></svg></span><div class="cl">Hot Flashes</div></div>
+        <div class="sym-chip" onclick="togSym(this,'Insomnia')"><span class="icon" style="color:#483d8b"><svg><use href="#ic-night"/></svg></span><div class="cl">Insomnia</div></div>
+        <div class="sym-chip" onclick="togSym(this,'Cravings')"><span class="icon" style="color:#8b4513"><svg><use href="#ic-cookie"/></svg></span><div class="cl">Cravings</div></div>
+        <div class="sym-chip" onclick="togSym(this,'Dizziness')"><span class="icon" style="color:var(--mauve)"><svg><use href="#ic-dizzy"/></svg></span><div class="cl">Dizziness</div></div>
       </div>
 
       <div class="pain-lbl">Pain Level: <span id="painVal">0</span>/10</div>
@@ -396,50 +553,64 @@ nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-w
 
       <div class="pain-lbl" style="margin-bottom:9px">Mood</div>
       <div class="mood-row">
-        <div class="mood-btn" onclick="setMood(this,'Happy')"><span class="me">😊</span><span class="mn">Happy</span></div>
-        <div class="mood-btn" onclick="setMood(this,'Calm')"><span class="me">😌</span><span class="mn">Calm</span></div>
-        <div class="mood-btn" onclick="setMood(this,'Sad')"><span class="me">😢</span><span class="mn">Sad</span></div>
-        <div class="mood-btn" onclick="setMood(this,'Anxious')"><span class="me">😰</span><span class="mn">Anxious</span></div>
-        <div class="mood-btn" onclick="setMood(this,'Irritable')"><span class="me">😤</span><span class="mn">Irritable</span></div>
+        <div class="mood-btn" onclick="setMood(this,'Happy')"><span class="icon" style="color:#f5a623"><svg><use href="#ic-happy"/></svg></span><span class="mn">Happy</span></div>
+        <div class="mood-btn" onclick="setMood(this,'Calm')"><span class="icon" style="color:#50c878"><svg><use href="#ic-calm"/></svg></span><span class="mn">Calm</span></div>
+        <div class="mood-btn" onclick="setMood(this,'Sad')"><span class="icon" style="color:#6495ed"><svg><use href="#ic-sad"/></svg></span><span class="mn">Sad</span></div>
+        <div class="mood-btn" onclick="setMood(this,'Anxious')"><span class="icon" style="color:#daa520"><svg><use href="#ic-anxious"/></svg></span><span class="mn">Anxious</span></div>
+        <div class="mood-btn" onclick="setMood(this,'Irritable')"><span class="icon" style="color:#dc143c"><svg><use href="#ic-angry"/></svg></span><span class="mn">Irritable</span></div>
       </div>
 
-      <textarea class="nfield" id="notesField" placeholder="How are you feeling today?…"></textarea>
-      <button class="save-btn" onclick="saveLog()">💾 Save Today's Log</button>
+      <textarea class="nfield" id="notesField" placeholder="How are you feeling today?..."></textarea>
+      <button class="save-btn" onclick="saveLog()">
+        <span class="icon"><svg><use href="#ic-save"/></svg></span> Save Today's Log
+      </button>
     </div>
 
     <!-- Sleep & Vitals -->
     <div class="card">
-      <div class="sec-head">Sleep & Vitals</div>
+      <div class="sec-head"><span class="icon" style="color:var(--mauve)"><svg><use href="#ic-thermo"/></svg></span> Sleep &amp; Vitals</div>
       <div class="vgrid">
-        <div class="vcard"><div class="vlbl">😴 Sleep</div><div class="vinp-row"><input class="vnum" id="vSleep" type="number" value="7" min="0" max="24" step="0.5"><span class="vunit">hrs</span><div class="vstep-col"><button class="vs" onclick="sv('vSleep',.5)">▲</button><button class="vs" onclick="sv('vSleep',-.5)">▼</button></div></div></div>
-        <div class="vcard"><div class="vlbl">🌡️ Temp</div><div class="vinp-row"><input class="vnum" id="vTemp" type="number" value="98.2" min="95" max="104" step="0.1"><span class="vunit" id="tempUnit">°F</span><div class="vstep-col"><button class="vs" onclick="sv('vTemp',.1)">▲</button><button class="vs" onclick="sv('vTemp',-.1)">▼</button></div></div></div>
-        <div class="vcard"><div class="vlbl">⚖️ Weight</div><div class="vinp-row"><input class="vnum" id="vWeight" type="number" value="135" min="50" max="400" step="0.5"><span class="vunit" id="weightUnit">lbs</span><div class="vstep-col"><button class="vs" onclick="sv('vWeight',.5)">▲</button><button class="vs" onclick="sv('vWeight',-.5)">▼</button></div></div></div>
-        <div class="vcard"><div class="vlbl">❤️ Heart Rate</div><div class="vinp-row"><input class="vnum" id="vHR" type="number" value="72" min="40" max="200"><span class="vunit">bpm</span><div class="vstep-col"><button class="vs" onclick="sv('vHR',1)">▲</button><button class="vs" onclick="sv('vHR',-1)">▼</button></div></div></div>
+        <div class="vcard">
+          <div class="vlbl"><span class="icon" style="color:#708090"><svg><use href="#ic-sleep"/></svg></span> Sleep</div>
+          <div class="vinp-row"><input class="vnum" id="vSleep" type="number" value="7" min="0" max="24" step="0.5"><span class="vunit">hrs</span><div class="vstep-col"><button class="vs" onclick="sv('vSleep',.5)">+</button><button class="vs" onclick="sv('vSleep',-.5)">-</button></div></div>
+        </div>
+        <div class="vcard">
+          <div class="vlbl"><span class="icon" style="color:#ff6347"><svg><use href="#ic-thermo"/></svg></span> Temp</div>
+          <div class="vinp-row"><input class="vnum" id="vTemp" type="number" value="98.2" min="95" max="104" step="0.1"><span class="vunit" id="tempUnit">F</span><div class="vstep-col"><button class="vs" onclick="sv('vTemp',.1)">+</button><button class="vs" onclick="sv('vTemp',-.1)">-</button></div></div>
+        </div>
+        <div class="vcard">
+          <div class="vlbl"><span class="icon" style="color:#4aabcc"><svg><use href="#ic-weight"/></svg></span> Weight</div>
+          <div class="vinp-row"><input class="vnum" id="vWeight" type="number" value="135" min="50" max="400" step="0.5"><span class="vunit" id="weightUnit">lbs</span><div class="vstep-col"><button class="vs" onclick="sv('vWeight',.5)">+</button><button class="vs" onclick="sv('vWeight',-.5)">-</button></div></div>
+        </div>
+        <div class="vcard">
+          <div class="vlbl"><span class="icon" style="color:var(--rose)"><svg><use href="#ic-heart"/></svg></span> Heart Rate</div>
+          <div class="vinp-row"><input class="vnum" id="vHR" type="number" value="72" min="40" max="200"><span class="vunit">bpm</span><div class="vstep-col"><button class="vs" onclick="sv('vHR',1)">+</button><button class="vs" onclick="sv('vHR',-1)">-</button></div></div>
+        </div>
       </div>
     </div>
 
     <!-- Medications -->
     <div class="card">
-      <div class="sec-head">💊 Medications</div>
+      <div class="sec-head"><span class="icon" style="color:var(--mauve)"><svg><use href="#ic-pill"/></svg></span> Medications</div>
       <ul class="med-list" id="medList">
-        <li class="med-item"><div class="med-check done" onclick="togMed(this)">✓</div><div><div class="med-name">Iron Supplement</div><div class="med-time">Morning · 1 tablet</div></div></li>
-        <li class="med-item"><div class="med-check" onclick="togMed(this)"></div><div><div class="med-name">Vitamin D</div><div class="med-time">Morning · 1 tablet</div></div></li>
-        <li class="med-item"><div class="med-check" onclick="togMed(this)"></div><div><div class="med-name">Ibuprofen (as needed)</div><div class="med-time">With food</div></div></li>
+        <li class="med-item"><div class="med-check done" onclick="togMed(this)"><span class="icon"><svg><use href="#ic-check"/></svg></span></div><div><div class="med-name">Iron Supplement</div><div class="med-time">Morning · 1 tablet</div></div></li>
+        <li class="med-item"><div class="med-check" onclick="togMed(this)"><span class="icon"><svg><use href="#ic-check"/></svg></span></div><div><div class="med-name">Vitamin D</div><div class="med-time">Morning · 1 tablet</div></div></li>
+        <li class="med-item"><div class="med-check" onclick="togMed(this)"><span class="icon"><svg><use href="#ic-check"/></svg></span></div><div><div class="med-name">Ibuprofen (as needed)</div><div class="med-time">With food</div></div></li>
       </ul>
       <div class="med-add">
-        <input class="minp" id="medInp" placeholder="Add medication or supplement…">
+        <input class="minp" id="medInp" placeholder="Add medication or supplement...">
         <button class="abtn" onclick="addMed()">Add</button>
       </div>
     </div>
   </div><!-- /log -->
 
-  <!-- ══════ CALENDAR TAB ══════ -->
+  <!-- ══ CALENDAR TAB ══ -->
   <div id="tab-calendar" style="display:none">
     <div class="tab-header"><div class="tab-title">Calendar</div><div class="tab-sub">Tap a date for details</div></div>
     <div class="card">
       <div class="cal-head">
         <div class="cal-month-lbl" id="calLabel">April 2026</div>
-        <div class="cal-nav"><button onclick="chMonth(-1)">‹</button><button onclick="chMonth(1)">›</button></div>
+        <div class="cal-nav"><button onclick="chMonth(-1)">&#8249;</button><button onclick="chMonth(1)">&#8250;</button></div>
       </div>
       <div class="cal-grid" id="calGrid"></div>
       <div class="cal-legend">
@@ -451,7 +622,7 @@ nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-w
       </div>
     </div>
     <div class="card">
-      <div class="sec-head">Cycle History</div>
+      <div class="sec-head"><span class="icon" style="color:var(--rose)"><svg><use href="#ic-calendar"/></svg></span> Cycle History</div>
       <ul class="hist-list" id="histList">
         <li class="hist-item"><div class="hdot"></div><div class="hinfo"><div class="hdate">Mar 14 – Mar 19</div><div class="hmeta">Pain: 4/10 · Mood: Calm</div></div><div class="hdur">5 days</div></li>
         <li class="hist-item"><div class="hdot"></div><div class="hinfo"><div class="hdate">Feb 14 – Feb 19</div><div class="hmeta">Pain: 6/10 · Mood: Irritable</div></div><div class="hdur">5 days</div></li>
@@ -461,18 +632,18 @@ nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-w
     </div>
   </div><!-- /calendar -->
 
-  <!-- ══════ INSIGHTS TAB ══════ -->
+  <!-- ══ INSIGHTS TAB ══ -->
   <div id="tab-insights" style="display:none">
     <div class="tab-header"><div class="tab-title">Insights</div><div class="tab-sub" id="insSubLbl">Follicular Phase · Day 8</div></div>
     <div style="margin:0 16px" id="insCards"></div>
   </div><!-- /insights -->
 
-  <!-- ══════ PROFILE TAB ══════ -->
+  <!-- ══ PROFILE TAB ══ -->
   <div id="tab-profile" style="display:none">
     <div class="tab-header"><div class="tab-title">My Profile</div></div>
     <div class="card">
       <div class="p-avatar-row">
-        <div class="pavatar">🌸</div>
+        <div class="pavatar"><span class="icon" style="color:white"><svg><use href="#ic-user"/></svg></span></div>
         <div><div class="pname">Luna User</div><div class="psince">Tracking since January 2026</div></div>
       </div>
       <div class="pstats">
@@ -481,19 +652,23 @@ nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-w
         <div class="psc"><div class="psv">4</div><div class="psl">Cycles Tracked</div></div>
         <div class="psc"><div class="psv" id="pLogs">0</div><div class="psl">Daily Logs</div></div>
       </div>
-      <div class="sec-head" style="margin-bottom:12px">Mood Patterns</div>
+      <div class="sec-head" style="margin-bottom:12px"><span class="icon" style="color:var(--rose)"><svg><use href="#ic-chart"/></svg></span> Mood Patterns</div>
       <div style="margin-bottom:18px">
-        <div class="mbar-row"><div class="mbar-lbl">😊 Happy</div><div class="mbar-track"><div class="mbar-fill" style="width:40%;background:var(--rose)"></div></div><div class="mbar-pct">40%</div></div>
-        <div class="mbar-row"><div class="mbar-lbl">😌 Calm</div><div class="mbar-track"><div class="mbar-fill" style="width:30%;background:var(--mauve)"></div></div><div class="mbar-pct">30%</div></div>
-        <div class="mbar-row"><div class="mbar-lbl">😤 Irritable</div><div class="mbar-track"><div class="mbar-fill" style="width:20%;background:var(--rose-light)"></div></div><div class="mbar-pct">20%</div></div>
-        <div class="mbar-row"><div class="mbar-lbl">😢 Sad</div><div class="mbar-track"><div class="mbar-fill" style="width:10%;background:var(--mauve-light)"></div></div><div class="mbar-pct">10%</div></div>
+        <div class="mbar-row"><div class="mbar-lbl"><span class="icon" style="color:#f5a623"><svg><use href="#ic-happy"/></svg></span> Happy</div><div class="mbar-track"><div class="mbar-fill" style="width:40%;background:var(--rose)"></div></div><div class="mbar-pct">40%</div></div>
+        <div class="mbar-row"><div class="mbar-lbl"><span class="icon" style="color:#50c878"><svg><use href="#ic-calm"/></svg></span> Calm</div><div class="mbar-track"><div class="mbar-fill" style="width:30%;background:var(--mauve)"></div></div><div class="mbar-pct">30%</div></div>
+        <div class="mbar-row"><div class="mbar-lbl"><span class="icon" style="color:#dc143c"><svg><use href="#ic-angry"/></svg></span> Irritable</div><div class="mbar-track"><div class="mbar-fill" style="width:20%;background:var(--rose-light)"></div></div><div class="mbar-pct">20%</div></div>
+        <div class="mbar-row"><div class="mbar-lbl"><span class="icon" style="color:#6495ed"><svg><use href="#ic-sad"/></svg></span> Sad</div><div class="mbar-track"><div class="mbar-fill" style="width:10%;background:var(--mauve-light)"></div></div><div class="mbar-pct">10%</div></div>
       </div>
-      <div class="sec-head" style="margin-bottom:10px">Common Symptoms</div>
+      <div class="sec-head" style="margin-bottom:10px"><span class="icon" style="color:var(--mauve)"><svg><use href="#ic-info"/></svg></span> Common Symptoms</div>
       <div class="chip-list">
-        <span class="mini-chip">🌊 Cramps</span><span class="mini-chip">😴 Fatigue</span>
-        <span class="mini-chip">🎈 Bloating</span><span class="mini-chip">🧠 Headache</span>
+        <span class="mini-chip"><span class="icon" style="color:var(--rose-deep)"><svg><use href="#ic-wave"/></svg></span>Cramps</span>
+        <span class="mini-chip"><span class="icon" style="color:#708090"><svg><use href="#ic-sleep"/></svg></span>Fatigue</span>
+        <span class="mini-chip"><span class="icon" style="color:var(--mauve)"><svg><use href="#ic-balloon"/></svg></span>Bloating</span>
+        <span class="mini-chip"><span class="icon" style="color:#6a5acd"><svg><use href="#ic-brain"/></svg></span>Headache</span>
       </div>
-      <button class="save-btn" onclick="openSettings()">⚙️ Edit Settings</button>
+      <button class="save-btn" onclick="openSettings()">
+        <span class="icon"><svg><use href="#ic-settings" style="stroke:white"/></svg></span> Edit Settings
+      </button>
     </div>
   </div><!-- /profile -->
 
@@ -501,11 +676,21 @@ nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-w
 
 <!-- NAV -->
 <nav>
-  <button class="nav-item active" onclick="goTabNav(this,'home')"><span class="nicon">🏠</span><span class="nlbl">Home</span></button>
-  <button class="nav-item" onclick="goTabNav(this,'log')"><span class="nicon">✏️</span><span class="nlbl">Log</span></button>
-  <button class="nav-item" onclick="goTabNav(this,'calendar')"><span class="nicon">📅</span><span class="nlbl">Calendar</span></button>
-  <button class="nav-item" onclick="goTabNav(this,'insights')"><span class="nicon">💡</span><span class="nlbl">Insights</span></button>
-  <button class="nav-item" onclick="goTabNav(this,'profile')"><span class="nicon">👤</span><span class="nlbl">Profile</span></button>
+  <button class="nav-item active" onclick="goTabNav(this,'home')">
+    <span class="icon" style="color:var(--rose)"><svg><use href="#ic-home"/></svg></span><span class="nlbl">Home</span>
+  </button>
+  <button class="nav-item" onclick="goTabNav(this,'log')">
+    <span class="icon" style="color:var(--text-muted)"><svg><use href="#ic-edit"/></svg></span><span class="nlbl">Log</span>
+  </button>
+  <button class="nav-item" onclick="goTabNav(this,'calendar')">
+    <span class="icon" style="color:var(--text-muted)"><svg><use href="#ic-calendar"/></svg></span><span class="nlbl">Calendar</span>
+  </button>
+  <button class="nav-item" onclick="goTabNav(this,'insights')">
+    <span class="icon" style="color:var(--text-muted)"><svg><use href="#ic-bulb"/></svg></span><span class="nlbl">Insights</span>
+  </button>
+  <button class="nav-item" onclick="goTabNav(this,'profile')">
+    <span class="icon" style="color:var(--text-muted)"><svg><use href="#ic-user"/></svg></span><span class="nlbl">Profile</span>
+  </button>
 </nav>
 
 <!-- SETTINGS MODAL -->
@@ -518,8 +703,8 @@ nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-w
     <div class="srow"><div><div class="slbl">Last Period Start</div><div class="ssub">First day of last period</div></div><input class="num-inp" type="date" id="lpInp" style="width:138px;font-size:11px" onchange="applySettings()"></div>
     <div class="srow"><div><div class="slbl">Water Goal (glasses)</div><div class="ssub">Daily hydration target</div></div><input class="num-inp" type="number" id="wgInp" value="8" min="4" max="16" onchange="applyWaterGoal()"></div>
     <div class="srow"><div><div class="slbl">Dark Mode</div><div class="ssub">Switch to dark theme</div></div><div class="toggle" id="darkTog" onclick="toggleDark()"></div></div>
-    <div class="srow"><div><div class="slbl">Temperature Unit</div><div class="ssub">°F or °C</div></div><div class="toggle" id="tempTog" onclick="togTempUnit()"></div></div>
-    <div class="srow"><div><div class="slbl">Reminders</div><div class="ssub">Period & fertile alerts</div></div><div class="toggle on" id="remTog" onclick="this.classList.toggle('on')"></div></div>
+    <div class="srow"><div><div class="slbl">Temperature Unit</div><div class="ssub">F (Fahrenheit) or C (Celsius)</div></div><div class="toggle" id="tempTog" onclick="togTempUnit()"></div></div>
+    <div class="srow"><div><div class="slbl">Reminders</div><div class="ssub">Period and fertile alerts</div></div><div class="toggle on" id="remTog" onclick="this.classList.toggle('on')"></div></div>
   </div>
 </div>
 
@@ -537,259 +722,213 @@ nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-w
 <div class="toast" id="toast"></div>
 
 <script>
-// ══ STATE ══
-const S = {
-  today: new Date(2026,3,11),
-  cycleLen: 28, periodLen: 5,
-  lastPeriod: new Date(2026,2,14),
-  curMonth: new Date(2026,3,1),
-  pain: 0, mood: null, symptoms: [], flow: null,
-  logs: {}, waterFilled: 0, waterGoal: 8,
-  dark: false, tempC: false
+const S={
+  today:new Date(2026,3,11),
+  cycleLen:28,periodLen:5,
+  lastPeriod:new Date(2026,2,14),
+  curMonth:new Date(2026,3,1),
+  pain:0,mood:null,symptoms:[],flow:null,
+  logs:{},waterFilled:0,waterGoal:8,
+  dark:false,tempC:false
 };
+const p2=n=>String(n).padStart(2,'0');
 
-// ══ INIT ══
-function init() {
-  const d = S.lastPeriod;
-  document.getElementById('lpInp').value = `${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
-  const opts = {weekday:'long',month:'long',day:'numeric'};
-  document.getElementById('logDate').textContent = S.today.toLocaleDateString('en-US',opts);
+function init(){
+  const d=S.lastPeriod;
+  document.getElementById('lpInp').value=`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
+  document.getElementById('logDate').textContent=S.today.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
   updateAll();
 }
-const p2 = n => String(n).padStart(2,'0');
 
-function updateAll() {
-  updateCard(); updateRing(); renderCal(); renderWater(); renderInsights(); updateInsLbl();
-}
+function updateAll(){updateCard();updateRing();renderCal();renderWater();renderInsights();updateInsLbl();}
 
-// ══ DARK MODE ══
-function toggleDark() {
-  S.dark = !S.dark;
-  document.body.classList.toggle('dark', S.dark);
-  document.getElementById('darkTog').classList.toggle('on', S.dark);
-  document.getElementById('darkBtn').textContent = S.dark ? '☀️' : '🌙';
-  showToast(S.dark ? '🌙 Dark mode on' : '☀️ Light mode on');
+/* DARK MODE */
+function toggleDark(){
+  S.dark=!S.dark;
+  document.body.classList.toggle('dark',S.dark);
+  document.getElementById('darkTog').classList.toggle('on',S.dark);
+  // swap icon
+  document.getElementById('darkBtnIcon').setAttribute('href', S.dark ? '#ic-sun' : '#ic-moon');
+  showToast(S.dark ? 'Dark mode on' : 'Light mode on');
 }
 
-// ══ CYCLE ══
-function cycleDay() {
-  const diff = Math.floor((S.today - S.lastPeriod) / 86400000);
-  return ((diff % S.cycleLen) + S.cycleLen) % S.cycleLen + 1;
+/* CYCLE */
+function cycleDay(){const diff=Math.floor((S.today-S.lastPeriod)/86400000);return((diff%S.cycleLen)+S.cycleLen)%S.cycleLen+1;}
+function phase(d){
+  const ov=Math.round(S.cycleLen*.5);
+  if(d<=S.periodLen) return{name:'Menstrual',icon:'#ic-drop',color:'#e8647a'};
+  if(d<ov-3)         return{name:'Follicular',icon:'#ic-leaf',color:'#50a060'};
+  if(d<=ov+1)        return{name:'Ovulation',icon:'#ic-circle',color:'#8b5a6e'};
+  return                   {name:'Luteal',icon:'#ic-moon',color:'#5a4a7e'};
 }
-function phase(d) {
-  const ov = Math.round(S.cycleLen * .5);
-  if (d <= S.periodLen)  return {name:'Menstrual', emoji:'🩸'};
-  if (d < ov - 3)        return {name:'Follicular', emoji:'🌱'};
-  if (d <= ov + 1)       return {name:'Ovulation',  emoji:'🌸'};
-  return                        {name:'Luteal',      emoji:'🌙'};
+function nextPeriod(){const left=S.cycleLen-cycleDay()+1;const dt=new Date(S.today);dt.setDate(dt.getDate()+left);return{dt,left};}
+function ovDate(){const ov=Math.round(S.cycleLen*.5);const dt=new Date(S.today);dt.setDate(dt.getDate()+(ov-cycleDay()));return dt;}
+function fertRange(){
+  const ov=ovDate();
+  const s=new Date(ov);s.setDate(ov.getDate()-4);
+  const e=new Date(ov);e.setDate(ov.getDate()+1);
+  const f={month:'short',day:'numeric'};
+  return`${s.toLocaleDateString('en-US',f)} - ${e.toLocaleDateString('en-US',f)}`;
 }
-function nextPeriod() {
-  const left = S.cycleLen - cycleDay() + 1;
-  const dt = new Date(S.today); dt.setDate(dt.getDate() + left);
-  return {dt, left};
+function updateCard(){
+  const day=cycleDay(),ph=phase(day);
+  const{dt,left}=nextPeriod();
+  const mo={month:'short',day:'numeric'};
+  document.getElementById('phaseText').textContent=ph.name;
+  document.getElementById('phaseIcon').querySelector('use').setAttribute('href',ph.icon);
+  document.getElementById('phaseIcon').querySelector('svg').style.color=ph.color;
+  document.getElementById('cycleBadge').textContent=`Day ${day} of ${S.cycleLen}`;
+  document.getElementById('statNext').textContent=left;
+  document.getElementById('statCL').textContent=S.cycleLen;
+  document.getElementById('statPL').textContent=S.periodLen;
+  document.getElementById('nextDate').textContent=dt.toLocaleDateString('en-US',mo);
+  document.getElementById('ovDate').textContent=ovDate().toLocaleDateString('en-US',mo);
+  document.getElementById('fertDates').textContent=fertRange();
 }
-function ovDate() {
-  const ov = Math.round(S.cycleLen * .5);
-  const dt = new Date(S.today); dt.setDate(dt.getDate() + (ov - cycleDay()));
-  return dt;
-}
-function fertRange() {
-  const ov = ovDate();
-  const s = new Date(ov); s.setDate(ov.getDate()-4);
-  const e = new Date(ov); e.setDate(ov.getDate()+1);
-  const f = {month:'short',day:'numeric'};
-  return `${s.toLocaleDateString('en-US',f)} – ${e.toLocaleDateString('en-US',f)}`;
-}
-function updateCard() {
-  const day = cycleDay(), ph = phase(day);
-  const {dt,left} = nextPeriod();
-  const mo = {month:'short',day:'numeric'};
-  document.getElementById('phaseText').textContent = `${ph.emoji} ${ph.name}`;
-  document.getElementById('cycleBadge').textContent = `Day ${day} of ${S.cycleLen}`;
-  document.getElementById('statNext').textContent = left;
-  document.getElementById('statCL').textContent = S.cycleLen;
-  document.getElementById('statPL').textContent = S.periodLen;
-  document.getElementById('nextDate').textContent = dt.toLocaleDateString('en-US',mo);
-  document.getElementById('ovDate').textContent = ovDate().toLocaleDateString('en-US',mo);
-  document.getElementById('fertDates').textContent = fertRange();
-}
-function updateRing() {
-  const day = cycleDay(), circ = 2*Math.PI*48;
-  const off = circ*(1-day/S.cycleLen);
-  const fill = document.getElementById('ringFill');
-  fill.style.strokeDasharray = circ;
+function updateRing(){
+  const day=cycleDay(),circ=2*Math.PI*48;
+  const off=circ*(1-day/S.cycleLen);
+  const fill=document.getElementById('ringFill');
+  fill.style.strokeDasharray=circ;
   setTimeout(()=>fill.style.strokeDashoffset=off,300);
-  document.getElementById('ringDay').textContent = day;
-  document.getElementById('ringOf').textContent = `of ${S.cycleLen}`;
+  document.getElementById('ringDay').textContent=day;
+  document.getElementById('ringOf').textContent=`of ${S.cycleLen}`;
 }
 
-// ══ CALENDAR ══
-function renderCal() {
-  const grid = document.getElementById('calGrid');
-  const y = S.curMonth.getFullYear(), m = S.curMonth.getMonth();
-  document.getElementById('calLabel').textContent = S.curMonth.toLocaleDateString('en-US',{month:'long',year:'numeric'});
-  grid.innerHTML = '';
-  ['Su','Mo','Tu','We','Th','Fr','Sa'].forEach(d=>{
-    const el=document.createElement('div'); el.className='cal-dow'; el.textContent=d; grid.appendChild(el);
-  });
-  const first = new Date(y,m,1).getDay(), dim = new Date(y,m+1,0).getDate();
-  const ov = Math.round(S.cycleLen*.5), fs=ov-4, fe=ov+1;
+/* CALENDAR */
+function renderCal(){
+  const grid=document.getElementById('calGrid');
+  const y=S.curMonth.getFullYear(),m=S.curMonth.getMonth();
+  document.getElementById('calLabel').textContent=S.curMonth.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+  grid.innerHTML='';
+  ['Su','Mo','Tu','We','Th','Fr','Sa'].forEach(d=>{const el=document.createElement('div');el.className='cal-dow';el.textContent=d;grid.appendChild(el);});
+  const first=new Date(y,m,1).getDay(),dim=new Date(y,m+1,0).getDate();
+  const ov=Math.round(S.cycleLen*.5),fs=ov-4,fe=ov+1;
   for(let i=0;i<first;i++){const e=document.createElement('div');e.className='cal-day empty';grid.appendChild(e);}
   for(let d=1;d<=dim;d++){
-    const el=document.createElement('div'); el.className='cal-day'; el.textContent=d;
+    const el=document.createElement('div');el.className='cal-day';el.textContent=d;
     const date=new Date(y,m,d);
     const diff=Math.floor((date-S.lastPeriod)/86400000);
     const cd=((diff%S.cycleLen)+S.cycleLen)%S.cycleLen+1;
-    if(cd<=S.periodLen) el.classList.add('period');
-    else if(cd===ov) el.classList.add('ovulation');
-    else if(cd>=fs&&cd<=fe) el.classList.add('fertile');
-    if(date.toDateString()===S.today.toDateString()) el.classList.add('today');
+    if(cd<=S.periodLen)el.classList.add('period');
+    else if(cd===ov)el.classList.add('ovulation');
+    else if(cd>=fs&&cd<=fe)el.classList.add('fertile');
+    if(date.toDateString()===S.today.toDateString())el.classList.add('today');
     const key=`${y}-${p2(m+1)}-${p2(d)}`;
-    if(S.logs[key]) el.classList.add('has-log');
-    el.onclick=()=>{
-      document.querySelectorAll('.cal-day.selected').forEach(x=>x.classList.remove('selected'));
-      el.classList.add('selected'); showDayDetail(date,cd);
-    };
+    if(S.logs[key])el.classList.add('has-log');
+    el.onclick=()=>{document.querySelectorAll('.cal-day.selected').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');showDayDetail(date,cd);};
     grid.appendChild(el);
   }
 }
-function chMonth(dir){
-  S.curMonth=new Date(S.curMonth.getFullYear(),S.curMonth.getMonth()+dir,1); renderCal();
-}
+function chMonth(dir){S.curMonth=new Date(S.curMonth.getFullYear(),S.curMonth.getMonth()+dir,1);renderCal();}
+
 function showDayDetail(date,cd){
   const ph=phase(cd);
   const key=`${date.getFullYear()}-${p2(date.getMonth()+1)}-${p2(date.getDate())}`;
   const log=S.logs[key];
   document.getElementById('dDate').textContent=date.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
-  document.getElementById('dPhase').textContent=`${ph.emoji} ${ph.name} · Day ${cd} of cycle`;
+  document.getElementById('dPhase').textContent=`${ph.name} Phase - Day ${cd}`;
   let html=`<div class="drow"><span class="dkey">Phase</span><span class="dval">${ph.name}</span></div>
     <div class="drow"><span class="dkey">Cycle Day</span><span class="dval">${cd}</span></div>`;
   if(log){
     html+=`<div class="drow"><span class="dkey">Pain</span><span class="dval">${log.pain}/10</span></div>
-      <div class="drow"><span class="dkey">Mood</span><span class="dval">${log.mood||'—'}</span></div>
-      <div class="drow"><span class="dkey">Flow</span><span class="dval">${log.flow||'—'}</span></div>
-      <div class="drow"><span class="dkey">Sleep</span><span class="dval">${log.sleep||'—'} hrs</span></div>
-      <div class="drow"><span class="dkey">Temp</span><span class="dval">${log.temp||'—'}°${S.tempC?'C':'F'}</span></div>`;
+      <div class="drow"><span class="dkey">Mood</span><span class="dval">${log.mood||'-'}</span></div>
+      <div class="drow"><span class="dkey">Flow</span><span class="dval">${log.flow||'-'}</span></div>
+      <div class="drow"><span class="dkey">Sleep</span><span class="dval">${log.sleep||'-'} hrs</span></div>
+      <div class="drow"><span class="dkey">Temp</span><span class="dval">${log.temp||'-'} ${S.tempC?'C':'F'}</span></div>`;
     if(log.symptoms&&log.symptoms.length)
-      html+=`<div class="drow" style="flex-direction:column;align-items:flex-start;gap:7px"><span class="dkey">Symptoms</span>
+      html+=`<div class="drow" style="flex-direction:column;gap:7px"><span class="dkey">Symptoms</span>
         <div style="display:flex;flex-wrap:wrap;gap:5px">${log.symptoms.map(s=>`<span class="mini-chip">${s}</span>`).join('')}</div></div>`;
-    if(log.notes)
-      html+=`<div class="drow" style="flex-direction:column;gap:4px"><span class="dkey">Notes</span><span class="dval" style="font-size:12px;line-height:1.5">${log.notes}</span></div>`;
-  } else {
-    html+=`<div style="padding:18px 0;text-align:center;color:var(--text-muted);font-size:13px">No log for this date</div>`;
-  }
+    if(log.notes)html+=`<div class="drow" style="flex-direction:column;gap:4px"><span class="dkey">Notes</span><span class="dval" style="font-size:12px;line-height:1.5">${log.notes}</span></div>`;
+  }else{html+=`<div style="padding:18px 0;text-align:center;color:var(--text-muted);font-size:13px">No log for this date</div>`;}
   document.getElementById('dContent').innerHTML=html;
   document.getElementById('dayModal').classList.add('open');
 }
 
-// ══ LOGGER ══
-function togSym(el,name){
-  el.classList.toggle('active');
-  S.symptoms=el.classList.contains('active')?[...S.symptoms,name]:S.symptoms.filter(s=>s!==name);
-}
-function setPain(l){
-  S.pain=l; document.getElementById('painVal').textContent=l;
-  document.querySelectorAll('.pain-dot').forEach((d,i)=>d.classList.toggle('active',i<l));
-}
-function setMood(el,name){
-  document.querySelectorAll('.mood-btn').forEach(b=>b.classList.remove('active'));
-  el.classList.add('active'); S.mood=name;
-}
-function setFlow(el,name){
-  document.querySelectorAll('.flow-btn').forEach(b=>b.classList.remove('active'));
-  el.classList.add('active'); S.flow=name; showToast(`Flow: ${name}`);
-}
+/* LOGGER */
+function togSym(el,name){el.classList.toggle('active');S.symptoms=el.classList.contains('active')?[...S.symptoms,name]:S.symptoms.filter(s=>s!==name);}
+function setPain(l){S.pain=l;document.getElementById('painVal').textContent=l;document.querySelectorAll('.pain-dot').forEach((d,i)=>d.classList.toggle('active',i<l));}
+function setMood(el,name){document.querySelectorAll('.mood-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');S.mood=name;}
+function setFlow(el,name){document.querySelectorAll('.flow-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');S.flow=name;showToast(`Flow: ${name}`);}
 function saveLog(){
   const key=`${S.today.getFullYear()}-${p2(S.today.getMonth()+1)}-${p2(S.today.getDate())}`;
-  S.logs[key]={
-    symptoms:[...S.symptoms], pain:S.pain, mood:S.mood, flow:S.flow,
-    notes:document.getElementById('notesField').value,
-    sleep:parseFloat(document.getElementById('vSleep').value)||0,
-    temp:parseFloat(document.getElementById('vTemp').value)||0,
-    weight:parseFloat(document.getElementById('vWeight').value)||0
-  };
+  S.logs[key]={symptoms:[...S.symptoms],pain:S.pain,mood:S.mood,flow:S.flow,notes:document.getElementById('notesField').value,sleep:parseFloat(document.getElementById('vSleep').value)||0,temp:parseFloat(document.getElementById('vTemp').value)||0,weight:parseFloat(document.getElementById('vWeight').value)||0};
   const list=document.getElementById('histList');
-  const li=document.createElement('li'); li.className='hist-item';
+  const li=document.createElement('li');li.className='hist-item';
   const mo={month:'short',day:'numeric'};
   li.innerHTML=`<div class="hdot" style="background:var(--rose-light)"></div>
-    <div class="hinfo"><div class="hdate">Today · ${S.today.toLocaleDateString('en-US',mo)}</div>
-    <div class="hmeta">Pain:${S.pain}/10 · Mood:${S.mood||'—'} · Symptoms:${S.symptoms.length}</div></div>
-    <div class="hdur">Saved ✓</div>`;
+    <div class="hinfo"><div class="hdate">Today - ${S.today.toLocaleDateString('en-US',mo)}</div>
+    <div class="hmeta">Pain:${S.pain}/10 - Mood:${S.mood||'-'} - Symptoms:${S.symptoms.length}</div></div>
+    <div class="hdur">Saved</div>`;
   list.prepend(li);
-  renderCal(); showToast('✨ Log saved!');
-  document.getElementById('notesField').value='';
+  renderCal();showToast('Log saved!');document.getElementById('notesField').value='';
 }
 
-// ══ VITALS ══
-function sv(id,step){
-  const inp=document.getElementById(id);
-  let v=parseFloat(inp.value)+step;
-  v=Math.max(parseFloat(inp.min)||0,Math.min(parseFloat(inp.max)||9999,v));
-  inp.value=parseFloat(v.toFixed(1));
-}
+/* VITALS */
+function sv(id,step){const inp=document.getElementById(id);let v=parseFloat(inp.value)+step;v=Math.max(parseFloat(inp.min)||0,Math.min(parseFloat(inp.max)||9999,v));inp.value=parseFloat(v.toFixed(1));}
 
-// ══ MEDS ══
-function togMed(el){el.classList.toggle('done');el.textContent=el.classList.contains('done')?'✓':'';}
+/* MEDS */
+function togMed(el){el.classList.toggle('done');}
 function addMed(){
-  const inp=document.getElementById('medInp'), name=inp.value.trim();
+  const inp=document.getElementById('medInp'),name=inp.value.trim();
   if(!name)return;
-  const li=document.createElement('li'); li.className='med-item';
-  li.innerHTML=`<div class="med-check" onclick="togMed(this)"></div>
+  const li=document.createElement('li');li.className='med-item';
+  li.innerHTML=`<div class="med-check" onclick="togMed(this)"><span class="icon"><svg><use href="#ic-check"/></svg></span></div>
     <div><div class="med-name">${name}</div><div class="med-time">As needed</div></div>`;
   document.getElementById('medList').appendChild(li);
-  inp.value=''; showToast('💊 Added');
+  inp.value='';showToast('Medication added');
 }
 
-// ══ WATER ══
+/* WATER */
 function renderWater(){
-  const wrap=document.getElementById('waterGlasses'); wrap.innerHTML='';
+  const wrap=document.getElementById('waterGlasses');wrap.innerHTML='';
   for(let i=0;i<S.waterGoal;i++){
     const g=document.createElement('div');
     g.className='glass'+(i<S.waterFilled?' filled':'');
-    g.textContent=i<S.waterFilled?'💧':'🫗';
-    g.onclick=()=>setWater(i+1); wrap.appendChild(g);
+    g.innerHTML=`<span class="icon" style="color:${i<S.waterFilled?'white':'var(--border)'}"><svg><use href="${i<S.waterFilled?'#ic-glass-fill':'#ic-glass'}"/></svg></span>`;
+    g.onclick=()=>setWater(i+1);wrap.appendChild(g);
   }
   document.getElementById('wCount').textContent=S.waterFilled;
   document.getElementById('wGoalLbl').textContent=S.waterGoal;
   document.getElementById('wBar').style.width=Math.round(S.waterFilled/S.waterGoal*100)+'%';
 }
-function setWater(n){S.waterFilled=S.waterFilled===n?n-1:n;renderWater();if(S.waterFilled===S.waterGoal)showToast('🎉 Water goal reached!');}
+function setWater(n){S.waterFilled=S.waterFilled===n?n-1:n;renderWater();if(S.waterFilled===S.waterGoal)showToast('Daily water goal reached!');}
 function resetWater(){S.waterFilled=0;renderWater();}
 function applyWaterGoal(){const v=parseInt(document.getElementById('wgInp').value);if(v>=4&&v<=16){S.waterGoal=v;if(S.waterFilled>v)S.waterFilled=v;renderWater();}}
 
-// ══ MARK PERIOD ══
+/* PERIOD START */
 function markPeriodStart(){
   S.lastPeriod=new Date(S.today);
   const d=S.lastPeriod;
   document.getElementById('lpInp').value=`${d.getFullYear()}-${p2(d.getMonth()+1)}-${p2(d.getDate())}`;
-  updateAll(); showToast('🩸 Period start marked for today!');
+  updateAll();showToast('Period start marked for today!');
 }
 
-// ══ INSIGHTS ══
+/* INSIGHTS */
 const INS={
   Menstrual:[
-    {icon:'🩸',cls:'rose',head:'Rest & Restore',body:'Your body is working hard. Prioritise rest, warmth, and gentle movement like stretching or walking.'},
-    {icon:'🥬',cls:'green',head:'Iron-Rich Foods',body:'Replenish iron with spinach, lentils, tofu, and fortified cereals.'},
-    {icon:'💊',cls:'mauve',head:'Pain Management',body:'Anti-inflammatories work best when taken at the first sign of cramps.'},
-    {icon:'🛁',cls:'blue',head:'Heat Therapy',body:'A warm heating pad on your lower abdomen can significantly reduce cramping.'}
+    {icon:'#ic-spa',cls:'rose',color:'#e8647a',head:'Rest and Restore',body:'Your body is working hard. Prioritise rest, warmth, and gentle movement like stretching or walking.'},
+    {icon:'#ic-salad',cls:'green',color:'#50a060',head:'Iron-Rich Foods',body:'Replenish iron with spinach, lentils, tofu, and fortified cereals.'},
+    {icon:'#ic-pill',cls:'mauve',color:'#8b5a6e',head:'Pain Management',body:'Anti-inflammatories work best when taken at the first sign of cramps.'},
+    {icon:'#ic-heat',cls:'blue',color:'#5080c8',head:'Heat Therapy',body:'A warm heating pad on your lower abdomen can significantly reduce cramping.'}
   ],
   Follicular:[
-    {icon:'🌱',cls:'green',head:'Rising Energy',body:'Estrogen is building. Great time for new projects, social events, and higher-intensity workouts.'},
-    {icon:'🥗',cls:'rose',head:'Light & Fresh Foods',body:'Focus on leafy greens, eggs, and fermented foods to support estrogen metabolism.'},
-    {icon:'🧠',cls:'blue',head:'Peak Brain Power',body:'Cognitive clarity is higher in the follicular phase — tackle complex tasks and creative work.'},
-    {icon:'💪',cls:'mauve',head:'Strength Training',body:'Strength gains are easier now as your body responds better to resistance training.'}
+    {icon:'#ic-leaf',cls:'green',color:'#50a060',head:'Rising Energy',body:'Estrogen is building. Great time for new projects, social events, and higher-intensity workouts.'},
+    {icon:'#ic-salad',cls:'rose',color:'#e8647a',head:'Light and Fresh Foods',body:'Focus on leafy greens, eggs, and fermented foods to support estrogen metabolism.'},
+    {icon:'#ic-brain',cls:'blue',color:'#5080c8',head:'Peak Brain Power',body:'Cognitive clarity is higher in the follicular phase — tackle complex tasks and creative work.'},
+    {icon:'#ic-run',cls:'mauve',color:'#8b5a6e',head:'Strength Training',body:'Strength gains are easier now as your body responds better to resistance training.'}
   ],
   Ovulation:[
-    {icon:'🌸',cls:'rose',head:'Peak Fertility',body:'You are at your most fertile window. Energy, mood, and libido are typically at their highest.'},
-    {icon:'🗣️',cls:'mauve',head:'Social & Confident',body:'Estrogen peaks make you naturally more talkative and socially confident today.'},
-    {icon:'🏃',cls:'green',head:'High-Intensity OK',body:'Your body handles intense cardio and HIIT well during ovulation — push your limits!'},
-    {icon:'🥜',cls:'blue',head:'Zinc & Magnesium',body:'Support ovulation with pumpkin seeds, cashews, and dark chocolate.'}
+    {icon:'#ic-circle',cls:'rose',color:'#e8647a',head:'Peak Fertility',body:'You are at your most fertile window. Energy, mood, and libido are typically at their highest.'},
+    {icon:'#ic-trend',cls:'mauve',color:'#8b5a6e',head:'Social and Confident',body:'Estrogen peaks make you naturally more talkative and socially confident today.'},
+    {icon:'#ic-run',cls:'green',color:'#50a060',head:'High Intensity Exercise OK',body:'Your body handles intense cardio and HIIT well during ovulation.'},
+    {icon:'#ic-salad',cls:'blue',color:'#5080c8',head:'Zinc and Magnesium',body:'Support ovulation with pumpkin seeds, cashews, and dark chocolate.'}
   ],
   Luteal:[
-    {icon:'🌙',cls:'mauve',head:'Slow Down',body:'Progesterone rises and energy may dip. Honour your need for slower, restorative activities.'},
-    {icon:'🍫',cls:'rose',head:'Cravings Are Normal',body:'Complex carbs and dark chocolate help manage cravings healthfully during this phase.'},
-    {icon:'🧘',cls:'blue',head:'Yoga & Walks',body:'Low-impact exercise like yoga or walks are ideal as your body prepares for menstruation.'},
-    {icon:'😴',cls:'green',head:'Prioritise Sleep',body:'Progesterone is a natural relaxant. Aim for 8+ hours and reduce screen time before bed.'}
+    {icon:'#ic-moon',cls:'mauve',color:'#8b5a6e',head:'Slow Down',body:'Progesterone rises and energy may dip. Honour your need for slower, restorative activities.'},
+    {icon:'#ic-cookie',cls:'rose',color:'#e8647a',head:'Cravings Are Normal',body:'Complex carbs and dark chocolate help manage cravings healthfully during this phase.'},
+    {icon:'#ic-yoga',cls:'blue',color:'#5080c8',head:'Yoga and Walks',body:'Low-impact exercise like yoga or walks are ideal as your body prepares for menstruation.'},
+    {icon:'#ic-sleep',cls:'green',color:'#50a060',head:'Prioritise Sleep',body:'Progesterone is a natural relaxant. Aim for 8+ hours and reduce screen time before bed.'}
   ]
 };
 function renderInsights(){
@@ -797,59 +936,46 @@ function renderInsights(){
   const cards=INS[ph.name]||INS.Follicular;
   document.getElementById('insCards').innerHTML=cards.map(c=>`
     <div class="insight-card">
-      <div class="ins-icon ${c.cls}">${c.icon}</div>
+      <div class="ins-icon ${c.cls}"><span class="icon" style="color:${c.color}"><svg><use href="${c.icon}"/></svg></span></div>
       <div><div class="ins-head">${c.head}</div><div class="ins-body">${c.body}</div></div>
     </div>`).join('');
 }
-function updateInsLbl(){
-  const d=cycleDay(),ph=phase(d);
-  document.getElementById('insSubLbl').textContent=`${ph.emoji} ${ph.name} Phase · Day ${d}`;
-}
+function updateInsLbl(){const d=cycleDay(),ph=phase(d);document.getElementById('insSubLbl').textContent=`${ph.name} Phase - Day ${d}`;}
 
-// ══ SETTINGS ══
+/* SETTINGS */
 function applySettings(){
   const cl=parseInt(document.getElementById('clInp').value)||28;
   const pl=parseInt(document.getElementById('plInp').value)||5;
   const lp=document.getElementById('lpInp').value;
   S.cycleLen=Math.min(40,Math.max(21,cl));
   S.periodLen=Math.min(10,Math.max(2,pl));
-  if(lp) S.lastPeriod=new Date(lp+'T00:00:00');
-  updateAll(); showToast('✅ Settings saved');
+  if(lp)S.lastPeriod=new Date(lp+'T00:00:00');
+  updateAll();showToast('Settings saved');
 }
-function togTempUnit(){
-  S.tempC=!S.tempC;
-  document.getElementById('tempTog').classList.toggle('on',S.tempC);
-  document.getElementById('tempUnit').textContent=S.tempC?'°C':'°F';
-  showToast(`Temp unit: °${S.tempC?'C':'F'}`);
-}
+function togTempUnit(){S.tempC=!S.tempC;document.getElementById('tempTog').classList.toggle('on',S.tempC);document.getElementById('tempUnit').textContent=S.tempC?'C':'F';showToast(`Temperature: ${S.tempC?'Celsius':'Fahrenheit'}`);}
 function openSettings(){document.getElementById('settingsModal').classList.add('open');}
 function closeBg(e,id){if(e.target===document.getElementById(id))document.getElementById(id).classList.remove('open');}
 
-// ══ NAV ══
+/* NAV */
 function goTab(tab){
-  ['home','log','calendar','insights','profile'].forEach(t=>{
-    document.getElementById('tab-'+t).style.display=t===tab?'':'none';
+  ['home','log','calendar','insights','profile'].forEach(t=>document.getElementById('tab-'+t).style.display=t===tab?'':'none');
+  // update nav active state
+  document.querySelectorAll('.nav-item').forEach(n=>{
+    const oc=n.getAttribute('onclick')||'';
+    const isActive=oc.includes(`'${tab}'`);
+    n.classList.toggle('active',isActive);
+    const iconEl=n.querySelector('.icon');
+    if(iconEl)iconEl.style.color=isActive?'var(--rose)':'var(--text-muted)';
   });
-  if(tab==='profile'){
-    document.getElementById('pCL').textContent=S.cycleLen;
-    document.getElementById('pPL').textContent=S.periodLen;
-    document.getElementById('pLogs').textContent=Object.keys(S.logs).length;
-  }
-  if(tab==='calendar') renderCal();
+  if(tab==='profile'){document.getElementById('pCL').textContent=S.cycleLen;document.getElementById('pPL').textContent=S.periodLen;document.getElementById('pLogs').textContent=Object.keys(S.logs).length;}
+  if(tab==='calendar')renderCal();
   if(tab==='insights'){renderInsights();updateInsLbl();}
   window.scrollTo({top:0,behavior:'smooth'});
 }
-function goTabNav(btn,tab){
-  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
-  btn.classList.add('active'); goTab(tab);
-}
+function goTabNav(btn,tab){goTab(tab);}
 
-// ══ TOAST ══
-function showToast(msg){
-  const t=document.getElementById('toast');
-  t.textContent=msg; t.classList.add('show');
-  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove('show'),2500);
-}
+/* TOAST */
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2500);}
 
 init();
 </script>
